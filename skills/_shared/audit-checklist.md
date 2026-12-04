@@ -78,6 +78,10 @@
 - Validation commands match executable project files
 - owned-code markers point to existing paths
 - Adaptive human docs exist when routes/signals require them
+- Contradictions noticed while reading (two docs, or a doc and its source,
+  disagree on the same subject) are reported as `contradiction` with both
+  places and what the source says. No script checks this, because it needs the
+  meaning of both statements; a pattern match would only add noise
 - Architecture contract has required sections
 
 ## Canvas Checks

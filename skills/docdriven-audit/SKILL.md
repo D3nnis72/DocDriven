@@ -126,6 +126,9 @@ Content:
 - No placeholder text left
 - tmp content flagged
 - Architecture contract complete
+- Contradictions you notice while reading (two docs, or a doc and its source)
+  reported as `contradiction` with both places and the source's answer. Judgment
+  only, no script. Resolution follows Resolve Contradictions in `docdriven`
 
 Canvases (`playbook/canvases/`):
 - Status header, at most 1,500 words per file

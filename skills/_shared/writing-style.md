@@ -7,6 +7,9 @@
 - Avoid generic explanations.
 - Link to canonical docs instead of copying content.
 - Mark uncertainty explicitly.
+- Every figure names its basis: what was counted, scope or period, and source.
+  A figure someone told us is labelled as their statement, not as our finding,
+  and never leads a doc above the finding it conflicts with.
 - Replace stale text instead of appending corrections.
 - **Reference by ID, never duplicate.** When another knowledge ID owns a concept,
   reference it by ID. A single orienting sentence is acceptable. Anything more

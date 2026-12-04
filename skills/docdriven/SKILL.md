@@ -121,7 +121,7 @@ change, propagate through the knowledge graph before claiming the work complete.
 
 ## Stale Or Missing Docs
 
-- If docs contradict code, inspect code and update the canonical doc first.
+- If docs contradict code, data or each other, follow Resolve Contradictions.
 - If truth cannot be verified, record uncertainty in `Docs/agent/gaps.md`.
 - If no route matches, update the route graph or record the gap.
 - Missing documentation is part of the task.
@@ -208,6 +208,31 @@ consumers. Remove obsolete tasks and whole docs that no longer have a purpose;
 update links to surviving owners or evidence. Before finishing, read the result
 as one current answer: no conflicting statuses, duplicate snapshots or completed
 steps presented as pending. A smaller current doc is a successful update.
+
+## Resolve Contradictions
+
+The docs are one source of truth, so a contradiction you notice is part of the
+task, also in docs the task did not touch. A contradiction is two docs, or a doc
+and its source (code, data, a measurement output, the customer's document),
+saying different things about the same subject.
+
+1. Check the source. What someone told us is a true statement about what they
+   said, not a finding about the thing itself.
+2. Different bases are not a contradiction. Two figures for the same quantity
+   that differ in scope, period, filter or source (invoiced vs. incl. open
+   orders, a customer's estimate vs. our count) are both true. Give each its
+   basis where it stands. When a term or key figure appears in several docs,
+   it gets one owner that defines the term and states each figure with its
+   basis, and the other docs link that owner.
+3. If the source decides, correct the claim at its canonical owner, propagate
+   to every dependent, view, canvas and status page, and delete the wrong
+   version. Do not keep both, and do not append "contradicts X" or a second
+   value with a note.
+4. If the evidence does not decide, record it once in `Docs/agent/gaps.md` with
+   both claims, where each stands, their sources and what would settle it. Mark
+   the statement as open in the affected docs instead of picking one, and ask
+   the user in the final reply. Once answered, apply step 3 and remove the gap.
+5. Before finishing, search the tree for the removed value and fix what is left.
 
 ## Completion Evidence
 
