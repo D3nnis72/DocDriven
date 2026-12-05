@@ -82,6 +82,11 @@
   disagree on the same subject) are reported as `contradiction` with both
   places and what the source says. No script checks this, because it needs the
   meaning of both statements; a pattern match would only add noise
+- Knowledge docs are organized by subject. A section named after a source or
+  date ("Mail of 30.11.") that holds claims on several subjects is reported as
+  `source-sorted-section`. Stale claims, such as a past date announced as
+  upcoming or a finished step still open, are reported as `stale-claim` and
+  fixed in the same pass
 - Architecture contract has required sections
 
 ## Canvas Checks

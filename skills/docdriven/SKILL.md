@@ -167,6 +167,9 @@ into a log, and the user can no longer see what is open.
    (Playbook `brainstorming`).
 4. A human overview or README starts with what it is and the command or entry
    point to start. Short paragraphs, not blocks of bullets nobody reads.
+5. Each kind of status fact has one owner, for example who owes what, test
+   results, or decisions. Other status docs and canvases link that owner
+   instead of keeping their own copy of the list.
 
 ## Analysis Findings
 
@@ -194,6 +197,13 @@ Read the whole affected document before adding the update. Replace old claims,
 counts, pending approvals and completed work that the new evidence supersedes.
 Marking them "outdated" and appending the correction is not enough.
 
+Knowledge docs are organized by subject, never by source or date. Sections like
+"Mail of 30.11." or "Meeting 24.11." pile up claims that later evidence
+contradicts without anyone noticing. File each new statement from a mail, note
+or chat under its subject, keep its date and source, and let it replace the
+earlier statement on that subject. When a batch of mails or notes arrives,
+search the tree for every subject it touches before you write anything.
+
 Keep an older result only when it still serves a concrete current purpose:
 explaining an unresolved risk, a regression, a decision or a required historical
 comparison. Keep only the context needed for that purpose and its source. "We
@@ -215,6 +225,12 @@ The docs are one source of truth, so a contradiction you notice is part of the
 task, also in docs the task did not touch. A contradiction is two docs, or a doc
 and its source (code, data, a measurement output, the customer's document),
 saying different things about the same subject.
+
+Delete on sight. Fix a contradiction or stale claim in the same turn you notice
+it, without being asked, even in a doc outside the task. Stale claims include a
+past date announced as upcoming, a finished step still shown as open, and a
+status that a later doc has overtaken. Do not list them for later. Only a case
+the evidence does not decide waits, see step 4.
 
 1. Check the source. What someone told us is a true statement about what they
    said, not a finding about the thing itself.
