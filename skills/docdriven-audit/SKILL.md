@@ -49,13 +49,13 @@ doc updates. See `_shared/doc-splitting.md` for split heuristics.
 | `check-impact` | Given a changed ID, shows what else needs review | After any code or doc change |
 | `check-staleness` | Compare sourceVersion against Git to find stale docs | Periodic or before propagation |
 
-Usage:
+Usage, run from the project root. `<skill-dir>` is this skill's folder, because the scripts ship with the skill and not with the project:
 
 ```bash
-node scripts/check-frontmatter.mjs --root .
-node scripts/check-graph.mjs --root .
-node scripts/check-impact.mjs --changed frontend.architecture
-node scripts/check-staleness.mjs --root .
+node <skill-dir>/scripts/check-frontmatter.mjs --root .
+node <skill-dir>/scripts/check-graph.mjs --root .
+node <skill-dir>/scripts/check-impact.mjs --changed frontend.architecture
+node <skill-dir>/scripts/check-staleness.mjs --root .
 ```
 
 ## Change-Scoped Audit
