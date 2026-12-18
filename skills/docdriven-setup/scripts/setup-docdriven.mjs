@@ -829,11 +829,18 @@ description: Use when working in this repository. Reads the project knowledge gr
 
 # Project DocDriven
 
+Load the \`docdriven\` skill before working here. It holds the workflow, route
+protocol and propagation rules. This file holds only what is specific to this
+repository.
+
 ## Project Shape
 
 - Stack: ${project.stack}
 - Package manager: ${project.packageManager}
 - Docs root: ${docsDir}/
+- Manifest: ${docsDir}/agent/manifest.json
+- Knowledge index: ${docsDir}/agent/knowledge-index.json
+- Gaps: ${docsDir}/agent/gaps.md
 
 ## Project Dynamics
 
@@ -855,32 +862,6 @@ ${adaptiveLines}
 Operational signals:
 ${signalLines}
 
-## Required Workflow
-
-1. Read ${docsDir}/agent/manifest.json.
-2. Load the smallest matching route shard.
-3. Resolve route \`knowledge\` IDs via knowledge-index.json.
-4. Read canonical docs (\`authority: canonical\`) first.
-5. Follow \`extends\` and \`includes\` for depth.
-6. Change code and docs together.
-7. Identify affected knowledge IDs from the change.
-8. Propagate: canonical → specializations → views → flag dependents.
-9. Run route validation.
-10. Record gaps in ${docsDir}/agent/gaps.md.
-
-## Propagation Protocol
-
-After any meaningful change:
-
-1. Determine which knowledge IDs were affected.
-2. Update the canonical doc first.
-3. Follow \`extends\` → update specializations.
-4. Follow \`includes\` → verify parent coherence.
-5. Follow \`derivedFrom\` (reverse) → update views.
-6. Follow \`dependsOn\` (reverse) → flag for review.
-
-Never update a view before its canonical source. If uncertain, record in gaps.
-
 ## Project Continuity
 
 Follow this repository's documented architecture, coding style, configuration
@@ -901,12 +882,9 @@ ${categories}
 
 ${commandLines}
 
-## Update Protocol
+## Owners By Change
 
-- Behavior changes update the affected canonical knowledge doc, then propagate.
 - Architecture changes update \`architecture.general\` and the relevant route shard.
 - Operations changes update \`operations.general\` and affected views.
-- Route, ownership, or validation changes update manifest and route shards.
-- New relationships require updating frontmatter on affected docs.
 `;
 }

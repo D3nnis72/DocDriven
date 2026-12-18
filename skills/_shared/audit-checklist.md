@@ -55,10 +55,11 @@
   means `app`. `requiredDocs` in the manifest replaces the list. A workspace
   needs `README.md`, `agent/context-map.md`, `agent/gaps.md`, and
   `agent/knowledge-index.json`; an app also needs the setup scaffold
-- Docs stay under size targets (human 700, agent 500, knowledge 1500 focused leaf,
-  router 250 words; knowledge 1500-3000 review band; over 3000 split by default)
+- Docs stay under size targets (`writing-style.md`; knowledge thresholds in
+  `doc-splitting.md`)
 - Oversized knowledge docs have split-required or split-review-required findings
-- A kept exception (`sizeException` + `revisitWhen`) stays under 6,000 words
+- A kept exception (`sizeException` + `revisitWhen`) stays under the ceiling in
+  `doc-splitting.md`
   (`size-exception`, `size-exception-over-ceiling`)
 - No knowledge folder holds six or more leaf docs (`crowded-knowledge-folder`)
 - Split plans in `tmp/splits/` are executed or deleted, not left as truth

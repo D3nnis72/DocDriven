@@ -9,7 +9,7 @@ Use this skill to make a repository DocDriven-aware. This is a one-time setup
 that scans the project, creates the documentation structure, and generates the
 routing protocol.
 
-## Required Workflow
+## Workflow
 
 1. Inspect repository files, existing docs, and project shape.
 2. Run a Project Dynamics Scan.
@@ -18,7 +18,7 @@ routing protocol.
 5. Generate route shards using schema v2 (knowledge IDs, not file paths).
 6. Generate `Docs/agent/knowledge-index.json` mapping IDs to paths.
 7. Generate `.agents/skills/project-docdriven/SKILL.md`.
-8. Run `check-frontmatter` and `check-graph` to verify the output.
+8. Run `check-frontmatter` and `check-graph` from the `docdriven-audit` skill to verify the output.
 9. Report what was detected, created, and what is uncertain.
 
 ## Project Dynamics Scan
@@ -48,31 +48,11 @@ Every generated human doc gets:
 - `type: view`
 - `derivedFrom` pointing to the canonical sources
 
-## Route Schema v2
+## Routes
 
-Generated routes use the new shape:
-
-```json
-{
-  "schemaVersion": 2,
-  "area": "architecture",
-  "routes": [
-    {
-      "id": "architecture-general",
-      "priority": 100,
-      "taskTypes": ["architecture change", "code organization"],
-      "knowledge": ["architecture.general"],
-      "codeAreas": ["src/**"],
-      "changeSignals": ["structural ownership", "dependency direction"],
-      "validation": ["test"],
-      "owner": "unknown"
-    }
-  ]
-}
-```
-
-Routes reference knowledge IDs. The agent resolves IDs to files via
-`knowledge-index.json` or convention.
+Routes use schema v2 and reference knowledge IDs, not file paths. The agent
+resolves IDs to files via `knowledge-index.json` or convention. Manifest and
+route shard shape: `_shared/agent-operating-contract.md`.
 
 ## Dynamic Build
 
@@ -93,19 +73,22 @@ The generated tree is a base scaffold. Adapt it to the repository:
 
 ## Generated Repo-Local Skill
 
-The repo-local skill (`.agents/skills/project-docdriven/SKILL.md`) tells future
-agents how to work in this specific project. It contains:
+The repo-local skill (`.agents/skills/project-docdriven/SKILL.md`) holds only
+what is specific to this project and tells agents to load `docdriven` for the
+workflow, route protocol and propagation, so the rules live in one place and a
+project skill does not go stale when `docdriven` changes. It contains:
 
 - project shape and dynamics
-- knowledge IDs and their scopes
-- required workflow using schema v2
+- entry points: manifest, knowledge index, gaps file
+- knowledge categories
 - project continuity rules
 - validation commands
-- update protocol referencing propagation
+- the owning knowledge IDs for architecture and operations changes
 
 ## Generator
 
-Prefer running `scripts/setup-docdriven.mjs` for the base scaffold, then adjust
+Run `node <skill-dir>/scripts/setup-docdriven.mjs --root .` from the project
+root for the base scaffold (`<skill-dir>` is this skill's folder), then adjust
 content and structure to match the project.
 
 ## References

@@ -19,44 +19,37 @@ Use this skill to check documentation drift and knowledge graph integrity.
 Project audit is the default. Run a structure pass after a direction change
 (see Hierarchy Growth in `_shared/docdriven-structure.md`): its scope is the
 whole tree, not the diff. Report `crowded-knowledge-folder`, `split-required`,
-`size-exception`, naming, and canvas findings, then propose the regrouping. Use change-scoped audit when a plan's final work
+`size-exception`, naming, and canvas findings, then propose the regrouping.
+Use change-scoped audit when a plan's final work
 unit needs the list of docs to update, or whenever someone asks "what docs does
 this change affect?". Both modes report; neither updates docs unless asked.
 
-A plan's documentation work unit runs **change-scoped audit**, then a
-**maintainability pass** on the same scope, then executes splits before other
-doc updates. See `_shared/doc-splitting.md` for split heuristics.
+A plan's documentation work unit runs change-scoped audit, then a
+maintainability pass on the same scope, then executes splits before other
+doc updates, because updating an oversized doc first only makes the split harder. See `_shared/doc-splitting.md` for split heuristics.
 
-## Project Audit Workflow
+## Project Audit
 
-1. Read the repo-local `project-docdriven` skill if present.
-2. Read `Docs/agent/manifest.json`.
-3. Load route shards listed by the manifest.
-4. Run deterministic checks:
-   - `check-frontmatter` — validate all docs have proper identity and metadata
-   - `check-graph` — validate relationship coherence (no cycles, bidirectional consistency, valid targets)
-   - Route and content checks from `audit-docdriven.mjs`
-5. Inspect reported gaps manually.
-6. Report findings by severity.
-7. Update docs only when asked.
+Read the repo-local `project-docdriven` skill if present, then
+`Docs/agent/manifest.json` and the route shards it lists. Run the scripts, inspect
+the reported gaps, and report findings by severity. Update docs only when asked.
 
-## Validation Scripts
-
-| Script | Purpose | When to run |
-|--------|---------|-------------|
-| `check-frontmatter` | Every doc has valid identity, types, required fields | After creating/editing docs |
-| `check-graph` | Relationships are coherent, no dangling refs, bidirectional consistency | After changing relationships |
-| `check-impact` | Given a changed ID, shows what else needs review | After any code or doc change |
-| `check-staleness` | Compare sourceVersion against Git to find stale docs | Periodic or before propagation |
-
-Usage, run from the project root. `<skill-dir>` is this skill's folder, because the scripts ship with the skill and not with the project:
+The scripts ship with this skill, not with the project, so run them from the
+project root with `<skill-dir>` set to this skill's folder:
 
 ```bash
-node <skill-dir>/scripts/check-frontmatter.mjs --root .
-node <skill-dir>/scripts/check-graph.mjs --root .
-node <skill-dir>/scripts/check-impact.mjs --changed frontend.architecture
-node <skill-dir>/scripts/check-staleness.mjs --root .
+node <skill-dir>/scripts/audit-docdriven.mjs --root . [--format json]  # routes, content, size, naming, canvases
+node <skill-dir>/scripts/check-frontmatter.mjs --root .   # after creating or editing docs
+node <skill-dir>/scripts/check-graph.mjs --root .         # after changing relationships
+node <skill-dir>/scripts/check-impact.mjs --changed frontend.architecture   # dependents of a changed ID
+node <skill-dir>/scripts/check-staleness.mjs --root .     # sourceVersion against Git, before propagation
 ```
+
+What each script checks, with its finding codes, is in `_shared/audit-checklist.md`.
+One check has no script because it needs the meaning of both statements:
+contradictions you notice while reading (two docs, or a doc and its source,
+disagree on the same subject). Report each as `contradiction` with both places
+and what the source says. Resolution follows `docdriven`.
 
 ## Change-Scoped Audit
 
@@ -96,45 +89,6 @@ Report format:
 **Gaps:** [new uncertainties]
 ```
 
-## Project Audit Checks
-
-Structure:
-- All knowledge docs have valid frontmatter (id, type, authority)
-- All views have derivedFrom
-- IDs are unique, format is valid
-- Knowledge index matches actual files
-
-Graph:
-- No circular extends chains
-- Bidirectional consistency (includes ↔ extends)
-- All relationship targets exist
-- Cannot derive from a view
-- No orphan canonical docs
-
-Routes:
-- manifest.json parses, route indexes exist
-- Route IDs unique, knowledge IDs resolve
-- Code areas match real files
-- Validation is declared and not weak
-
-Content:
-- Required files match the project type (`projectType` or `requiredDocs` in the manifest)
-- Size targets met; size exceptions marked and under 6,000 words
-- Oversized knowledge docs flagged with split guidance
-- No knowledge folder with six or more leaves
-- Knowledge file names specific and unique in the tree
-- No placeholder text left
-- tmp content flagged
-- Architecture contract complete
-- Contradictions you notice while reading (two docs, or a doc and its source)
-  reported as `contradiction` with both places and the source's answer. Judgment
-  only, no script. Resolution follows Resolve Contradictions in `docdriven`
-
-Canvases (`playbook/canvases/`):
-- Status header, at most 1,500 words per file
-- Folder shape: `00_overview.md` plus numbered work steps
-- No numbers copied from a knowledge doc (heuristic)
-
 ## Maintainability Pass
 
 Run after change-scoped audit in a plan's documentation work unit. Uses the
@@ -145,7 +99,7 @@ findings, then applies judgment for splits.
 
 - Every doc listed in the change-scoped audit report
 - Every knowledge doc touched in `BASE..HEAD`
-- Any knowledge doc the script flags as `split-required` (over 3,000 words)
+- Any knowledge doc the script flags as `split-required`
 
 Do not split docs outside scope during a feature plan unless the user asked for
 project-wide doc maintenance.
@@ -160,7 +114,7 @@ project-wide doc maintenance.
 
 Assign **Split** when `suggestedAction` is `split-required`, when multiple
 routing concerns are present at any size, or when a `split-review-required` doc
-(1,500–3,000 words) clearly outgrew one leaf. Assign **Review** for
+clearly outgrew one leaf (thresholds in `_shared/doc-splitting.md`). Assign **Review** for
 `split-review-required` when the doc may still be one cohesive concern. The
 script supplies word count and H2 headings as hints; the agent chooses flat
 siblings vs subfolder or documents a kept exception with narrowed routing.
@@ -179,7 +133,7 @@ Oversized docs report format (append to change-scoped audit or standalone):
 
 ## References
 
-- Read `_shared/audit-checklist.md` for the full check list.
+- Read `_shared/audit-checklist.md` for what the scripts check.
 - Read `_shared/docdriven-structure.md` before a structure pass.
 - Read `_shared/doc-splitting.md` for split heuristics and propagation.
 - Read `_shared/knowledge-schema.md` for frontmatter validation rules.

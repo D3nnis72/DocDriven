@@ -191,7 +191,7 @@ a replaced approach or pipeline, a re-cut scope), check every knowledge folder,
 not only the docs in the diff:
 
 - folders with six or more leaves
-- docs over 3,000 words and size exceptions past their `revisitWhen`
+- docs the audit flags as `split-required` and size exceptions past their `revisitWhen`
 - names that no longer answer the current question
 - canvases whose steps are no longer the work being done
 
@@ -237,10 +237,8 @@ as `environment.md`, `configuration.md`, `services.md`, `deployment.md`,
 Human docs contain actionable orientation. Deeper truth belongs in
 `Docs/knowledge/`, with human docs linking there via knowledge IDs.
 
-When a single knowledge file mixes routing concerns, split immediately. When it
-exceeds 3,000 words, split by default (subfolder when 3+ leaves belong
-together). The 1,500-3,000 word band needs review, not automatic splitting.
-See `doc-splitting.md`.
+When a single knowledge file mixes routing concerns or outgrows its size target,
+split it. Thresholds and split shape: `doc-splitting.md`.
 
 ## Canvases
 
@@ -249,4 +247,4 @@ steps and link their owners. Rules and decisions go to the knowledge owner as
 soon as they are settled, numbers and measurements stay in the finding that
 produced them. A canvas is not a derived view: no `type: view`, no
 `derivedFrom`, no ID. It names its owners as links in the text. Folder shape
-and how a step ends: Playbook `brainstorming`.
+and how a step ends: the `brainstorming` skill.

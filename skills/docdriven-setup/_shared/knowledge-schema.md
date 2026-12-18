@@ -11,7 +11,7 @@ identity, type, authority, and relationships.
 | `type` | yes | `architecture`, `rule`, `decision`, `summary`, `procedure`, `overview`, `view` | What kind of knowledge this is. `overview` docs serve as navigation hubs for both humans and agents. |
 | `status` | `decision` docs | `decided`, `provisional`, `deferred` | State of the decision (see Decision Docs) |
 | `revisitWhen` | deferred decisions, size exceptions | list of observable triggers | When to take the decision or the exception up again |
-| `sizeException` | no | `brainstorm`, `research snapshot`, `ledger`, `historical reference` | Kept over 3,000 words (see `doc-splitting.md`) |
+| `sizeException` | no | `brainstorm`, `research snapshot`, `ledger`, `historical reference` | Kept over the split threshold (see `doc-splitting.md`) |
 | `scope` | no | free text | Domain this belongs to |
 | `authority` | canonical docs only | `canonical` | Marks this as the single owner of a concept |
 | `sourceVersion` | recommended | short commit hash (7 chars) | The code/doc state this was last verified against |
@@ -185,7 +185,7 @@ A rule or decision lives with its subject owner: inside the owning doc, or as a
   not built below the decision, so the design survives without a canvas. The
   draft follows the normal size rules: keep what a restart needs, drop dated
   detail (prices, deployment state, run logs), and split it into leaves that
-  `extend` the decision if it still exceeds 3,000 words.
+  `extend` the decision if it is still over the split threshold in `doc-splitting.md`.
 - A decision ledger elsewhere (for example `playbook/decisions.md`) holds only
   history and reasoning and links the owner. It is never canonical.
 
